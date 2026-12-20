@@ -66,6 +66,10 @@ function render() {
   el("tables").replaceChildren();
   el("quality").replaceChildren();
   bulletin = "";
+  el("bulletin-text").value = "";
+  el("copy-state").textContent = "";
+  el("swap").disabled = !a || !b || pending.some(Boolean);
+  el("copy").disabled = el("download").disabled = pending.some(Boolean);
   if (!a) return;
   const count = n => n + (n === 1 ? " requisição" : " requisições");
   const summary = "A · " + count(a.requests) + (b ? "   /   B · " + count(b.requests) : "");
@@ -95,8 +99,10 @@ function render() {
     el("tables").append(card);
   }
   bulletin = lines.join("\n") + "\n";
+  el("bulletin-text").value = bulletin;
 }
 function reset() {
+  el("bulletin-preview").open = false;
   captures = [null, null];
   ["a", "b"].forEach((id,i) => { versions[i]++; pending[i] = false; el(id).value = ""; });
   render();
@@ -154,4 +160,25 @@ document.documentElement.dataset.theme = theme.value;
 theme.onchange = () => {
   document.documentElement.dataset.theme = theme.value;
   try { localStorage.setItem("rastro-curto.tema", theme.value); } catch {}
+};
+
+el("swap").onclick = () => {
+  if (pending.some(Boolean) || !captures.every(Boolean)) return;
+  captures.reverse();
+  render();
+  el("message").textContent = "Capturas invertidas. As variações usam a nova ordem B menos A.";
+};
+el("copy").onclick = async () => {
+  const text = bulletin;
+  if (!text || pending.some(Boolean)) return;
+  try {
+    await navigator.clipboard.writeText(text);
+    if (text === bulletin) el("copy-state").textContent = "Boletim copiado.";
+  } catch {
+    if (text !== bulletin) return;
+    el("bulletin-preview").open = true;
+    el("bulletin-text").focus();
+    el("bulletin-text").select();
+    el("copy-state").textContent = "Texto selecionado. Use a opção Copiar do dispositivo.";
+  }
 };

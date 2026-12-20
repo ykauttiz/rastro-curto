@@ -15,6 +15,8 @@ Escolha **Experimentar com um caso fictício**. Cada gravação contém seis req
 
 A resposta 503 também demorou mais de dois segundos. **Não some as linhas** para contar requisições afetadas. A mesma requisição pode aparecer nas duas.
 
+**Inverter A e B** recalcula o relatório e troca o sentido das diferenças. Revise o texto antes de usar **Copiar boletim**. Se a área de transferência estiver bloqueada, o aplicativo seleciona o texto para cópia manual.
+
 ## Use suas capturas
 
 1. Na aba Rede das ferramentas de desenvolvimento, grave a tarefa e exporte um HAR. Repita o mesmo fluxo e mantenha aparelho, cache e conexão comparáveis.
