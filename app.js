@@ -8,6 +8,36 @@ const groups = [
   ["Resposta HTTP", ["1xx", "2xx", "3xx", "4xx", "5xx", "Desconhecido"], r => Object.values(r.status)]
 ];
 let bulletin = "";
+const exampleCaptures = [[80,240,275,850,2300,2600],[70,180,260,380,610,750]].map((times, index) =>
+    summarize({log:{entries:times.map((time,i) => ({time,request:{},response:{status:i===5 && index===0 ? 503 : 200}}))}}));
+
+// Only aggregate rates reach the chart. Never keep the original HAR for display.
+function drawRates(a,b) {
+  const demo = !a && !b || exampleCaptures.includes(a) && exampleCaptures.includes(b);
+  const metrics = (a || b ? [a,b] : exampleCaptures).map(item => item ? quality(item) : null);
+  el("graph-title").textContent = !a && b ? "Captura B · aguardando A" :
+    demo ? "Exemplo · 6 requisições" : b ? "Comparação atual" : "Captura A";
+  const chart = el("graph-bars");
+  chart.replaceChildren();
+  for (const [key,label] of [["slow","2 s ou mais"],["failed","HTTP 4xx e 5xx"]]) {
+    const heading = document.createElement("div");
+    heading.textContent = label;
+    chart.append(heading);
+    metrics.forEach((metric,index) => {
+      const row = document.createElement("div");
+      row.className = "rate-line";
+      const amount = metric?.[key].percent ?? null;
+      const track = document.createElement("span");
+      const bar = document.createElement("i");
+      bar.style.width = (amount ?? 0) + "%";
+      track.append(bar);
+      const value = document.createElement("strong");
+      value.textContent = displayPercent(amount);
+      row.append(index ? "B" : "A",track,value);
+      chart.append(row);
+    });
+  }
+}
 function cell(row, tag, text, scope) {
   const item = document.createElement(tag);
   if (scope) item.scope = scope;
@@ -61,6 +91,7 @@ function renderQuality(a,b,lines){
 }
 function render() {
   const [a, b] = captures;
+  drawRates(a,b);
   el("report").hidden = !a;
   el("clear").hidden = !a && !b && !pending.some(Boolean);
   el("tables").replaceChildren();
@@ -136,8 +167,7 @@ function reset() {
 });
 el("demo").onclick = () => {
   reset();
-  captures = [[80,240,275,850,2300,2600],[70,180,260,380,610,750]].map((times, index) =>
-    summarize({log:{entries:times.map((time,i) => ({time,request:{},response:{status:i===5 && index===0 ? 503 : 200}}))}}));
+  captures = exampleCaptures.slice();
   render();
   el("message").textContent = "Exemplo fictício carregado. Compare as duas colunas do boletim.";
   el("mesa").focus();
@@ -182,3 +212,5 @@ el("copy").onclick = async () => {
     el("copy-state").textContent = "Texto selecionado. Use a opção Copiar do dispositivo.";
   }
 };
+
+drawRates(null,null);

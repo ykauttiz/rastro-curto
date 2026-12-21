@@ -2,10 +2,14 @@
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
 <title>Rastro Curto · Boletim de rede</title><meta name="description" content="Compare duas capturas HAR e leve para o suporte apenas as contagens de duração e de status HTTP.">
-<link rel="stylesheet" href="style.css?v=3945ea868193"><script defer src="core.js"></script><script defer src="app.js?v=7404100a76a8"></script></head><body>
+<link rel="stylesheet" href="style.css?v=3f72bad1df01"><script defer src="core.js"></script><script defer src="app.js?v=a279e7c94196"></script></head><body>
 <a class="skip" href="#mesa">Ir para a análise</a>
 <header><strong><span aria-hidden="true">▥</span> Rastro Curto</strong><label>Tema <select id="theme"><option value="system">Sistema</option><option value="light">Claro</option><option value="dark">Escuro</option></select></label></header>
-<main><section class="hero"><div><p class="kicker">Ferramenta de suporte web</p><h1>Onde ficou<br>a <em>espera?</em></h1><p>Compare duas gravações da aba Rede. Leve para o chamado um boletim com tempos agrupados e falhas HTTP. Os endereços ficam de fora.</p><button id="demo">Experimentar com um caso fictício ↗</button></div><div class="score" aria-hidden="true"><b>HAR / Δ</b><i></i><i></i><i></i><i></i><i></i><i></i><small>ANTES &nbsp; / &nbsp; DEPOIS</small></div></section>
+<main><section class="hero"><div><p class="kicker">Ferramenta de suporte web</p><h1>Onde ficou<br>a <em>espera?</em></h1><p>Compare duas gravações da aba Rede. Leve para o chamado um boletim com tempos agrupados e falhas HTTP. Os endereços ficam de fora.</p><button id="demo">Experimentar com um caso fictício ↗</button></div><figure class="score" aria-label="Gráfico de comparação das capturas">
+  <figcaption><b id="graph-title">Exemplo · 6 requisições</b><small>HAR / Δ</small></figcaption>
+  <div id="graph-bars"></div>
+  <div class="graph-key"><span>A · Referência</span><span>B · Comparação</span></div>
+</figure></section>
 <section id="mesa" tabindex="-1"><h2>Capturas</h2><p>Exporte um HAR na aba Rede do navegador. Comece com A e acrescente B para comparar. Até 12 MiB por arquivo.</p><div class="inputs"><label>A · Referência<input type="file" id="a" accept=".har,.json,application/json"></label><label>B · Comparação<input type="file" id="b" accept=".har,.json,application/json"></label></div>
 <p id="message" role="status">Aguardando uma captura ou o exemplo.</p></section>
 <section id="report" hidden><div class="heading"><h2>Boletim de rede</h2><button id="download">Baixar boletim .txt</button></div><p id="summary"></p>
